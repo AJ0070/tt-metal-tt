@@ -24,12 +24,12 @@ void bind_all_gather_concat(nb::module_& mod) {
             cluster_axis (int): Provided a MeshTensor, the axis corresponding to MeshDevice to perform the line-all-gather operation on.
             mesh_device (MeshDevice): Device mesh to perform the line-all-gather operation on.
             multi_device_global_semaphore (GlobalSemaphore): Global semaphore for synchronization.
+            num_heads (int): Number of heads for NLP concat heads
+            memory_config (ttnn.MemoryConfig): Memory configuration for the operation.
         * cluster_axis and mesh_device parameters are applicable only for Linear Topology.
         Mesh Tensor Programming Guide : https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/Programming_Mesh_of_Devices/Programming_Mesh_of_Devices_with_TT-NN.md
         Keyword Args:
             num_links (int, optional): Number of links to use for the all-gather operation. Defaults to `1`.
-            num_heads (int): Number of heads for NLP concat heads
-            memory_config (ttnn.MemoryConfig): Memory configuration for the operation.
             topology (ttnn.Topology, optional): The topology configuration to run the operation in. Valid options are Ring and Linear. Defaults to `ttnn.Topology.Linear`.
         Returns:
             ttnn.Tensor: the output tensor.
