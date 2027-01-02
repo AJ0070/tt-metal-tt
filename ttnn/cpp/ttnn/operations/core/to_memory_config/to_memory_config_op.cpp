@@ -306,6 +306,7 @@ Tensor to_memory_config(
                 tensor.device()->arch(), tt::DataFormat::Float32, tt::DataFormat::Float16_b);
         if (!use_rounding_datacopy) {
             // Changing the CB data format is not a value conversion for every dtype pair.
+            // to_memory_config takes no sub_core_grids, so this cast always runs on the default grid.
             return typecast_keeping_memory_config(tensor, dtype.value(), "ttnn::to_memory_config");
         }
     }
